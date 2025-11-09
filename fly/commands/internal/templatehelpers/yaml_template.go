@@ -40,12 +40,16 @@ func (yamlTemplate YamlTemplateWithParams) Evaluate(strict bool) ([]byte, error)
 		return nil, fmt.Errorf("could not read file: %s", err.Error())
 	}
 
+	return yamlTemplate.evaluateConfig(config, strict)
+}
+
+func (yamlTemplate YamlTemplateWithParams) evaluateConfig(config []byte, strict bool) ([]byte, error) {
 	if strict {
 		// We use a generic map here, since templates are not evaluated yet.
 		// (else a template string may cause an error when a struct is expected)
 		// If we don't check Strict now, then the subsequent steps will mask any
 		// duplicate key errors.
-		err = yaml.UnmarshalStrict(config, make(map[string]any))
+		err := yaml.UnmarshalStrict(config, make(map[string]any))
 		if err != nil {
 			return nil, fmt.Errorf("error parsing yaml before applying templates: %s", err.Error())
 		}
