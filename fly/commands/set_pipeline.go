@@ -24,6 +24,7 @@ type SetPipelineCommand struct {
 
 	PipelineName string       `short:"p"  long:"pipeline"  required:"true"  description:"Pipeline to configure"`
 	Config       atc.PathFlag `short:"c"  long:"config"    required:"true"  description:"Pipeline configuration file, \"-\" stands for stdin"`
+	PklConfig    bool         `short:"P"  long:"pkl"       description:"Use pkl configuration"`
 
 	Var          []flaghelpers.VariablePairFlag     `short:"v"  long:"var"           unquote:"false"  value-name:"[NAME=STRING]"  description:"Specify a string value to set for a variable in the pipeline"`
 	YAMLVar      []flaghelpers.YAMLVariablePairFlag `short:"y"  long:"yaml-var"      unquote:"false"  value-name:"[NAME=YAML]"    description:"Specify a YAML value to set for a variable in the pipeline"`
