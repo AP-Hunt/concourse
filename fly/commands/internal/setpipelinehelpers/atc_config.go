@@ -46,7 +46,7 @@ func (atcConfig ATCConfig) ApplyConfigInteraction() bool {
 	return confirm
 }
 
-func (atcConfig ATCConfig) Set(yamlTemplateWithParams templatehelpers.YamlTemplateWithParams) error {
+func (atcConfig ATCConfig) Set(yamlTemplateWithParams templatehelpers.TemplateWithParams) error {
 	evaluatedTemplate, err := yamlTemplateWithParams.Evaluate(true)
 	if err != nil {
 		return err

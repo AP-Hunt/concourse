@@ -24,7 +24,7 @@ func NewYamlTemplateWithParams(
 	templateVariables []flaghelpers.VariablePairFlag,
 	yamlTemplateVariables []flaghelpers.YAMLVariablePairFlag,
 	instanceVars atc.InstanceVars,
-) YamlTemplateWithParams {
+) TemplateWithParams {
 	return YamlTemplateWithParams{
 		filePath:               filePath,
 		templateVariablesFiles: templateVariablesFiles,

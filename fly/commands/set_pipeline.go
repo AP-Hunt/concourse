@@ -104,6 +104,12 @@ func (command *SetPipelineCommand) Execute(args []string) error {
 		GivenTeamName:    string(command.Team),
 	}
 
-	yamlTemplateWithParams := templatehelpers.NewYamlTemplateWithParams(configPath, templateVariablesFiles, command.Var, command.YAMLVar, instanceVars)
-	return atcConfig.Set(yamlTemplateWithParams)
+	if !command.PklConfig {
+		yamlTemplateWithParams := templatehelpers.NewYamlTemplateWithParams(configPath, templateVariablesFiles, command.Var, command.YAMLVar, instanceVars)
+		return atcConfig.Set(yamlTemplateWithParams)
+	} else {
+		pklTemplateWithParams := templatehelpers.NewPklTemplateWithParams(configPath, templateVariablesFiles, command.Var, command.YAMLVar, instanceVars)
+		return atcConfig.Set(pklTemplateWithParams)
+	}
+
 }

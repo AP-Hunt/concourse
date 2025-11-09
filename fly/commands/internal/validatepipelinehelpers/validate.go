@@ -13,7 +13,7 @@ import (
 	"sigs.k8s.io/yaml"
 )
 
-func Validate(yamlTemplate templatehelpers.YamlTemplateWithParams, strict bool, output bool, enableAcrossStep bool) error {
+func Validate(yamlTemplate templatehelpers.TemplateWithParams, strict bool, output bool, enableAcrossStep bool) error {
 	evaluatedTemplate, err := yamlTemplate.Evaluate(true)
 	if err != nil {
 		return err
